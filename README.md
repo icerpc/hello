@@ -8,12 +8,12 @@ This repository contains the source code for `icerpc://hello.icerpc.dev` — a p
 The following services are mapped to their default service paths and are available using the `TCP` and `QUIC`
 transports on the default port (`4062`):
 
-| Service                                        | Path                        | Description                           | Example Clients                                                                                                                                                                                                  |
-| ---------------------------------------------- | --------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Slice Greeter](./src/slice/Greeter.slice)     | `/VisitorCenter.Greeter`    | A simple service that greets visitors | [C# Slice Secure](https://github.com/icerpc/icerpc-csharp/tree/0.6.x/examples/slice/Secure/Client)<br>[C# Slice QUIC](https://github.com/icerpc/icerpc-csharp/tree/0.6.x/examples/slice/Quic/Client)             |
-| [Protobuf Greeter](./src/proto/greeter.proto)  | `/visitor_center.Greeter`   | A simple service that greets visitors | [C# Protobuf Secure](https://github.com/icerpc/icerpc-csharp/tree/0.6.x/examples/protobuf/Secure/Client)<br>[C# Protobuf QUIC](https://github.com/icerpc/icerpc-csharp/tree/0.6.x/examples/protobuf/Quic/Client) |
-| [Slice Stream](./src/slice/Generator.slice)    | `/StreamExample.Generator`  | A service that streams data           | [C# Slice Stream](https://github.com/icerpc/icerpc-csharp/tree/0.6.x/examples/slice/Stream/Client)                                                                                                               |
-| [Protobuf Stream](./src/proto/generator.proto) | `/stream_example.Generator` | A service that streams data           | [C# Protobuf Stream](https://github.com/icerpc/icerpc-csharp/tree/0.6.x/examples/protobuf/Stream/Client)                                                                                                         |
+| Service                                                       | Path                        | Description                           | Example Clients                                                                                            |
+| ------------------------------------------------------------- | --------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| [Slice Greeter](./src/slice/VisitorCenter/Greeter.slice)      | `/VisitorCenter.Greeter`    | A simple service that greets visitors | [C# Slice Greeter](https://github.com/icerpc/icerpc-csharp/tree/0.7.x/examples/slice/Greeter/Client)       |
+| [Protobuf Greeter](./src/proto/visitor_center/greeter.proto)  | `/visitor_center.Greeter`   | A simple service that greets visitors | [C# Protobuf Greeter](https://github.com/icerpc/icerpc-csharp/tree/0.7.x/examples/protobuf/Greeter/Client) |
+| [Slice Stream](./src/slice/StreamExample/Generator.slice)     | `/StreamExample.Generator`  | A service that streams data           | [C# Slice Stream](https://github.com/icerpc/icerpc-csharp/tree/0.7.x/examples/slice/Stream/Client)         |
+| [Protobuf Stream](./src/proto/stream_example/generator.proto) | `/stream_example.Generator` | A service that streams data           | [C# Protobuf Stream](https://github.com/icerpc/icerpc-csharp/tree/0.7.x/examples/protobuf/Stream/Client)   |
 
 ## Running the server using Docker
 

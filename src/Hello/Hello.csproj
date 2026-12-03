@@ -2,8 +2,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
-    <LangVersion>14</LangVersion>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>15</LangVersion>
     <Version>0.2.0</Version>
     <Nullable>enable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
@@ -11,19 +11,17 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <!-- Copy the PDBs from the NuGet packages to get file names and line numbers in stack traces. -->
     <CopyDebugSymbolFilesFromPackages>true</CopyDebugSymbolFilesFromPackages>
-    <!-- Enable preview features to use the QUIC transport -->
-    <EnablePreviewFeatures>True</EnablePreviewFeatures>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="IceRpc" Version="0.6.*" />
-    <PackageReference Include="IceRpc.Deadline" Version="0.6.*" />
-    <PackageReference Include="IceRpc.Logger" Version="0.6.*" />
-    <PackageReference Include="IceRpc.Protobuf.Tools" Version="0.6.*" PrivateAssets="All" />
-    <PackageReference Include="IceRpc.Protobuf" Version="0.6.*" />
-    <PackageReference Include="IceRpc.Slice.Tools" Version="0.6.*" PrivateAssets="All" />
-    <PackageReference Include="IceRpc.Slice" Version="0.6.*" />
-    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.*" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="10.0.*" />
+    <PackageReference Include="IceRpc" Version="0.7.*" />
+    <PackageReference Include="IceRpc.Deadline" Version="0.7.*" />
+    <PackageReference Include="IceRpc.Logger" Version="0.7.*" />
+    <PackageReference Include="IceRpc.Protobuf.Tools" Version="0.7.*" PrivateAssets="All" />
+    <PackageReference Include="IceRpc.Protobuf" Version="0.7.*" />
+    <PackageReference Include="IceRpc.Slice.Tools" Version="0.7.*" PrivateAssets="All" />
+    <PackageReference Include="IceRpc.Slice" Version="0.7.*" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="11.0.*" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="11.0.*" />
 
     <PackageReference Include="StyleCop.Analyzers" Version="1.3.180">
       <PrivateAssets>all</PrivateAssets>
@@ -31,13 +29,13 @@
     </PackageReference>
     <AdditionalFiles Include="$(MSBuildThisFileDirectory)/../../stylecop.json" />
 
-    <SliceFile Include="../slice/**/*.slice" />
+    <SliceSource Include="../slice/**/*.slice" />
     <ProtoFile Include="../proto/**/*.proto" />
   </ItemGroup>
   <ItemDefinitionGroup>
-    <SliceFile>
+    <SliceSource>
       <OutputDir>generated/slice</OutputDir>
-    </SliceFile>
+    </SliceSource>
     <ProtoFile>
       <OutputDir>generated/proto</OutputDir>
     </ProtoFile>

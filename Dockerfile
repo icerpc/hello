@@ -14,9 +14,9 @@ RUN apt-get update \
 
 FROM base AS build
 
-# Install .NET 10 SDK on the build stage
+# Install .NET 11 SDK on the build stage
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends dotnet-sdk-10.0 \
+    && apt-get install -y --no-install-recommends dotnet-sdk-11.0 \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
@@ -29,15 +29,15 @@ RUN dotnet build -c Release
 
 FROM base
 
-# Install .NET 10 runtime on the final stage
+# Install .NET 11 runtime on the final stage
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libmsquic dotnet-runtime-10.0 \
+    && apt-get install -y --no-install-recommends libmsquic dotnet-runtime-11.0 \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy the built application from the build stage
 WORKDIR /app
-COPY --from=build /app/src/Hello/bin/Release/net10.0/ .
+COPY --from=build /app/src/Hello/bin/Release/net11.0/ .
 
 # Expose the port for the TCP and QUIC transports
 EXPOSE 4062/tcp
