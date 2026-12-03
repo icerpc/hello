@@ -1,24 +1,4 @@
-FROM debian:13@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2 AS base
-
-# Install the base packages
-RUN apt-get update \
-    && apt-get upgrade -y \
-    && apt-get install -y --no-install-recommends \
-        ca-certificates \
-        wget \
-    && wget https://packages.microsoft.com/config/debian/13/packages-microsoft-prod.deb -O packages-microsoft-prod.deb \
-    && dpkg -i packages-microsoft-prod.deb \
-    && rm packages-microsoft-prod.deb \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
-
-FROM base AS build
-
-# Install .NET 11 SDK on the build stage
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends dotnet-sdk-11.0 \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
+FROM mcr.microsoft.com/dotnet/sdk:11.0.100-resolute@sha256:df45bb838cf806ad4436aac1bf2246187824dd6b87c7c6d08b35238a33a57112 AS build
 
 # Copy the source code
 WORKDIR /app
@@ -27,11 +7,18 @@ COPY . .
 # Build the hello application
 RUN dotnet build -c Release
 
-FROM base
+FROM mcr.microsoft.com/dotnet/runtime:11.0.0-resolute@sha256:a1e026747b5ad17a2fad8b22437a25aa52ad804a0343a151a17570b0c0eb659e
 
-# Install .NET 11 runtime on the final stage
+# Install libmsquic, which the QUIC transport requires, from the Microsoft package feed
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libmsquic dotnet-runtime-11.0 \
+    && apt-get install -y --no-install-recommends \
+        ca-certificates \
+        wget \
+    && wget https://packages.microsoft.com/config/ubuntu/26.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb \
+    && dpkg -i packages-microsoft-prod.deb \
+    && rm packages-microsoft-prod.deb \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends libmsquic \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
