@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/devcontainers/dotnet:11.0-resolute
+FROM mcr.microsoft.com/devcontainers/dotnet:3.0.1-11.0-resolute@sha256:e1ad6d87ed91afc347d9efd214531268f0f83bace13a9309ccdf162dd2876bf5
 
 USER vscode
 WORKDIR /home/vscode
