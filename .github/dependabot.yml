@@ -25,7 +25,7 @@ updates:
       - "/"
       - "/.devcontainer"
     schedule:
-      interval: monthly
+      interval: weekly
     cooldown:
       default-days: 7
     groups:
