@@ -57,8 +57,6 @@ jobs:
           tags: |
             icerpc/hello:latest
             ghcr.io/icerpc/hello:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
 
   deploy:
     name: Deploy
