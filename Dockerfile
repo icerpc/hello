@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:11.0.101-resolute@sha256:6a14ece77c00a311b43289dd63ba7ae5aec70242374648fb9c32e629a1434f7d AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0.101-resolute@sha256:2a660309f71c98a08ed4f643fa97af262918c1ceb692121c05b08ad9b5e36e01 AS build
 
 # Copy the source code
 WORKDIR /app
@@ -7,7 +7,7 @@ COPY . .
 # Build the hello application
 RUN dotnet build -c Release
 
-FROM mcr.microsoft.com/dotnet/runtime:11.0.1-resolute@sha256:2aab48e9619381d996363a9cdfc23d7f3b3c33a4d86f79e8c5c5b9be716ed7ab
+FROM mcr.microsoft.com/dotnet/runtime:11.0.1-resolute@sha256:2fc7f5d84632998be6127d62c7dc5ce1957153f2a2ef2ad005bee59143c5d41a
 
 # Install libmsquic, which the QUIC transport requires, from the Microsoft package feed
 RUN apt-get update \
